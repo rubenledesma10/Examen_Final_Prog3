@@ -11,8 +11,8 @@ export class ProductsService {
     return this.repository.findAll();
   }
 
-  findOne(id: number) {
-    const product = this.repository.findById(id);
+  async findOne(id: number) {
+    const product = await this.repository.findById(id);
     if (!product) throw new NotFoundException(`Producto ${id} no encontrado`);
     return product;
   }
@@ -21,8 +21,8 @@ export class ProductsService {
     return this.repository.create(input);
   }
 
-  updateStock(input: UpdateStockInput) {
-    const product = this.repository.updateStock(input.id, input.stock);
+  async updateStock(input: UpdateStockInput) {
+    const product = await this.repository.updateStock(input.id, input.stock);
     if (!product) throw new NotFoundException(`Producto ${input.id} no encontrado`);
     return product;
   }
